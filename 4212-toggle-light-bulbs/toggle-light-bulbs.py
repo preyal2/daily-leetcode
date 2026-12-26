@@ -1,6 +1,10 @@
+from itertools import compress
+
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        st = [0] * 101
+        on = bytearray(101)
+
         for x in bulbs:
-            st[x] ^= 1
-        return [i for i, x in enumerate(st) if x]
+            on[x] = not on[x]
+
+        return list(compress(range(101), on))
